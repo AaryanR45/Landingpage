@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      /* Smooth glow hover for feature blocks */
+      .feature-hover:hover {
+        box-shadow: 0 0 20px rgba(16, 155, 241, 0.3);
+        transform: translateY(-4px);
+        transition: all 0.3s ease;
+      }
+
+      /* Smooth transitions globally */
+      * {
+        transition: all 0.2s ease-in-out;
+      }
+
+      /* Mobile slide-in menu animation */
+      #menu {
+        transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+      }
+      #menu.hidden {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      #menu.visible {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      /* Hide scrollbar */
+      .no-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+      }
+      .footer-section-bg {
+        background-image: none; /* No image on mobile */
+        background-color: #0066a6; /* Solid blue on mobile */
+        min-height: 200px; /* Added min-height for mobile to give some space if content is short */
+      }
+
+      @media (min-width: 768px) {
+        .footer-section-bg {
+          background-image: url("images/footerbg.png"); /* Image on desktop */
+          background-color: transparent; /* Remove solid color when image is present */
+          background-size: cover;
+          background-position: center;
+          background-position-y: top;
+          background-repeat: no-repeat;
+          min-height: 600px;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800 overflow-x-hidden">
+    <div class="relative">
+      <!-- White Semi-Oval -->
+      <div
+        class="absolute top-4 left-0 h-[80px] bg-white rounded-r-full w-[350px] sm:w-[400px] md:w-[500px] lg:w-[550px] xl:w-[600px] 2xl:w-[650px] -translate-x-10 z-20 pointer-events-none"
+      >
+        <!-- Logo on the right side of the oval -->
+        <div
+          class="absolute right-4 top-1/2 -translate-y-1/2 z-30 flex items-center"
+        >
+          <img
+            src="images/logohk.png"
+            alt="Logo Image"
+            class="w-36 sm:w-40 md:w-48 lg:w-52 xl:w-56 2xl:w-60 h-auto"
+          />
+        </div>
+      </div>
+
+      <!-- Navbar -->
+      <nav
+        class="w-full bg-[#109BF1] shadow-md h-28 flex items-center px-6 md:px-16 relative z-10 overflow-visible"
+      >
+        <div
+          class="container mx-auto flex items-center justify-between relative"
+        >
+          <!-- Nav Links + Mobile Button -->
+          <div class="flex justify-end items-center w-full relative z-10">
+            <!-- Desktop Links -->
+            <div
+              class="hidden md:flex items-center space-x-8 md:space-x-12 -mr-12"
+            >
+              <a
+                href="#home"
+                class="text-white text-lg md:text-xl font-medium hover:text-[#78C503] transition"
+                >Home</a
+              >
+              <a
+                href="#about"
+                class="text-white text-lg md:text-xl font-medium hover:text-[#78C503] transition"
+                >About</a
+              >
+              <a
+                href="#features"
+                class="text-white text-lg md:text-xl font-medium hover:text-[#78C503] transition"
+                >Features</a
+              >
+              <a
+                href="#solutions"
+                class="text-white text-lg md:text-xl font-medium hover:text-[#78C503] transition"
+                >Solutions</a
+              >
+              <a
+                href="#pricing"
+                class="text-white text-lg md:text-xl font-medium hover:text-[#78C503] transition"
+                >Pricing</a
+              >
+              <a
+                href="#bill"
+                class="text-white text-lg md:text-xl font-medium hover:text-[#78C503] transition"
+                >Bill Formats</a
+              >
+
+              <!-- Get Started Button -->
+              <a
+                href="#getstarted"
+                class="relative inline-block bg-[#78C503] text-white text-lg md:text-xl px-5 md:px-7 py-2 md:py-4 font-semibold rounded-lg overflow-hidden transition-all duration-300 btn-hover-effect"
+              >
+                <span class="relative z-10">Get Started</span>
+                <span
+                  class="absolute inset-0 bg-white opacity-0 hover:opacity-20 transition-opacity duration-300 rounded-md"
+                ></span>
+              </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden ml-auto">
+              <button id="menu-btn" class="focus:outline-none">
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Full-Screen Mobile Menu -->
+    <div
+      id="menu"
+      class="fixed top-0 right-0 w-3/4 sm:w-1/2 h-full bg-white shadow-lg z-50 hidden flex flex-col items-start justify-start p-8 space-y-4 text-lg"
+    >
+      <button id="close-menu" class="mb-6">
+        <svg
+          class="w-8 h-8 text-gray-700"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <a href="#home" class="block py-2 hover:text-blue-600">Home</a>
+      <a href="#about" class="block py-2 hover:text-blue-600">About</a>
+      <a href="#features" class="block py-2 hover:text-blue-600">Features</a>
+      <a href="#solutions" class="block py-2 hover:text-blue-600">Solutions</a>
+      <a href="#pricing" class="block py-2 hover:text-blue-600">Pricing</a>
+      <a href="#bill" class="block py-2 hover:text-blue-600">Bill Formats</a>
+    </div>
+
+    <!-- Mobile Menu Script -->
+    <script>
+      const btn = document.getElementById("menu-btn");
+      const closeMenu = document.getElementById("close-menu");
+      const menu = document.getElementById("menu");
+
+      btn.addEventListener("click", () => {
+        menu.classList.remove("hidden");
+        setTimeout(() => menu.classList.add("visible"), 10);
+      });
+
+      closeMenu.addEventListener("click", () => {
+        menu.classList.remove("visible");
+        setTimeout(() => menu.classList.add("hidden"), 300);
+      });
+    </script>
+
+    <!-- Hero Section -->
+    <section
+      class="scaling-section bg-[url('images/banner.png')] bg-cover bg-center py-16 md:py-24"
+    >
+      <div class="container mx-auto px-6 md:px-12 py-6 md:py-12 relative group">
+        <!-- Carousel Container -->
+        <div class="overflow-hidden relative" id="hero-carousel">
+          <!-- Slides Wrapper -->
+          <div
+            class="flex transition-transform duration-700 ease-in-out"
+            id="carousel-slides"
+          >
+            <!-- Slide 1 -->
+            <div
+              class="min-w-full flex flex-col-reverse md:flex-row items-center gap-8"
+            >
+              <!-- Text Section -->
+              <div
+                class="md:w-1/2 text-center md:text-left text-white flex flex-col gap-6"
+              >
+                <h1 class="text-[40px] md:text-[60px] font-bold leading-tight">
+                  Hisaba Kitab for Smarter Business Management.
+                </h1>
+                <p class="text-xl md:text-2xl opacity-90">
+                  Manage clients, track sales, monitor payments and<br />
+                  analyze growth all in one powerful platform designed<br />
+                  for resellers, general clients, and super admins.
+                </p>
+                <a
+                  href="#features"
+                  class="relative flex items-center justify-center bg-[#78C503] text-white text-xl md:text-2xl px-4 md:px-6 py-4 md:py-6 rounded-lg font-bold overflow-hidden transition-all duration-300 mx-auto md:mx-0 mt-4 md:mt-6 w-full md:w-auto md:max-w-xs"
+                >
+                  <span class="relative z-10">Request a demo</span>
+                  <span
+                    class="absolute inset-0 bg-white opacity-0 hover:opacity-30 transition-opacity duration-300 rounded-lg"
+                  ></span>
+                </a>
+              </div>
+              <!-- Image Section -->
+              <div class="md:w-1/2 flex justify-center md:justify-end">
+                <img
+                  src="images/finalheromockup.png"
+                  alt="Hero Image"
+                  class="w-full max-w-md md:max-w-lg drop-shadow-2xl"
+                />
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div
+              class="min-w-full flex flex-col-reverse md:flex-row items-center gap-8"
+            >
+              <div
+                class="md:w-1/2 text-center md:text-left text-white flex flex-col gap-6"
+              >
+                <h1 class="text-[40px] md:text-[60px] font-bold leading-tight">
+                  Simplifying Business Management in One Dashboard.
+                </h1>
+                <p class="text-xl md:text-2xl opacity-90">
+                  Our software unifies order management, accounting,<br />
+                  inventory, and client tracking helping businesses run<br />
+                  efficiently and make smarter decisions.
+                </p>
+                <a
+                  href="#features"
+                  class="relative flex items-center justify-center bg-[#78C503] text-white text-xl md:text-2xl px-4 md:px-6 py-4 md:py-6 rounded-lg font-bold overflow-hidden transition-all duration-300 mx-auto md:mx-0 mt-4 md:mt-6 w-full md:w-auto md:max-w-xs"
+                >
+                  <span class="relative z-10">Request a demo</span>
+                  <span
+                    class="absolute inset-0 bg-white opacity-0 hover:opacity-30 transition-opacity duration-300 rounded-lg"
+                  ></span>
+                </a>
+              </div>
+              <div class="md:w-1/2 flex justify-center md:justify-end">
+                <img
+                  src="images/slide2mock.png"
+                  alt="Dashboard Image 2"
+                  class="w-full max-w-md md:max-w-lg drop-shadow-2xl"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Pagination Dots -->
+        <div
+          class="absolute -bottom-10 left-1/2 transform -translate-x-1/2 flex gap-2 z-10"
+          id="carousel-dots"
+        >
+          <button
+            class="w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition"
+            data-index="0"
+          ></button>
+          <button
+            class="w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition"
+            data-index="1"
+          ></button>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button
+          id="prev-slide"
+          class="absolute top-1/2 left-2 md:-left-8 transform -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 hover:bg-[#78C503] hover:text-white flex items-center justify-center rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+        >
+          &#8592;
+        </button>
+        <button
+          id="next-slide"
+          class="absolute top-1/2 right-2 md:-right-8 transform -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 hover:bg-[#78C503] hover:text-white flex items-center justify-center rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+        >
+          &#8594;
+        </button>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 px-6 md:px-16 bg-white">
+      <div class="container mx-auto">
+        <div class="flex items-center justify-center mt-12 mb-10">
+          <div class="flex-1 h-[2px] bg-blue-200 rounded-full mx-4"></div>
+          <h2
+            class="text-4xl md:text-5xl font-bold whitespace-nowrap text-[#0066a6]"
+          >
+            Feature Blocks
+          </h2>
+          <div class="flex-1 h-[2px] bg-blue-200 rounded-full mx-4"></div>
+        </div>
+        <div
+          class="font-semibold text-xl md:text-3xl text-center text-gray-500 leading-relaxed mb-10"
+        >
+          <h2>
+            From order tracking to accounting automation, our system is designed
+            to simplify<br />complex business processes.
+          </h2>
+        </div>
+        <div class="grid gap-8 md:grid-cols-4 mb-10">
+          <div
+            class="bg-white p-6 rounded-2xl shadow-lg border-2 transition feature-hover"
+          >
+            <img src="images/icons/01.png" alt="01" class="w-16 h-16" />
+            <img
+              src="images/icons/window.png"
+              alt="window"
+              class="w-24 h-24 mx-auto mb-4 scale-150"
+            />
+            <h3
+              class="text-2xl font-bold mb-2 text-[#0066a6] flex justify-center mb-4"
+            >
+              Streamlined
+            </h3>
+            <p class="text-gray-500 font-semibold text-xl text-center mb-4">
+              Access all tools for clients,<br />
+              admins and customers<br />
+              from a centralized<br />
+              interface.
+            </p>
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-2xl shadow-lg border-2 transition feature-hover"
+          >
+            <img src="images/icons/02.png" alt="02" class="w-16 h-16" />
+            <img
+              src="images/icons/graph.png"
+              alt="graph"
+              class="w-24 h-24 mx-auto mb-4 scale-125"
+            />
+            <h3
+              class="text-2xl font-bold mb-2 text-[#0066a6] flex justify-center mb-4"
+            >
+              Advanced Analytics
+            </h3>
+            <p class="text-gray-500 font-semibold text-xl text-center mb-4">
+              Track orders, payments,<br />dues and performance<br />trends with
+              smart visual<br />reports daily to yearly.
+            </p>
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-2xl shadow-lg border-2 transition feature-hover"
+          >
+            <img src="images/icons/03.png" alt="03" class="w-16 h-16" />
+            <img
+              src="images/icons/calculator.png"
+              alt="calculator"
+              class="w-24 h-24 mx-auto mb-4 scale-150"
+            />
+            <h3
+              class="text-2xl font-bold mb-2 text-[#0066a6] flex justify-center mb-4"
+            >
+              Accounting Made Simple
+            </h3>
+            <p class="text-gray-500 font-semibold text-xl text-center mb-4">
+              Automate invoices, monitor<br />payments and stay<br />updated
+              with real-time<br />financial data.
+            </p>
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-2xl shadow-lg border-2 transition feature-hover"
+          >
+            <img src="images/icons/04.png" alt="04" class="w-16 h-16" />
+            <img
+              src="images/icons/handshake.png"
+              alt="handshake"
+              class="w-24 h-24 mx-auto mb-4 scale-150"
+            />
+            <h3
+              class="text-2xl font-bold mb-2 text-[#0066a6] flex justify-center mb-4"
+            >
+              Reseller & Client Support
+            </h3>
+            <p class="text-gray-500 font-semibold text-xl text-center mb-4">
+              Multiple client tiers with<br />flexible permissions and<br />subscriptions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="flex justify-center items-center py-10">
+      <!-- Responsive frame container -->
+      <div
+        class="relative w-full max-w-3xl aspect-[16/9] overflow-hidden mb-10 px-4 sm:px-6 md:px-0"
+      >
+        <!-- Background image -->
+        <img
+          src="images/videoframe.png"
+          alt="Video Frame"
+          class="w-full h-full object-cover"
+        />
+
+        <!-- Overlay (just for centering) -->
+        <div
+          class="absolute inset-0 flex items-center justify-center cursor-pointer translate-x-12"
+        >
+          <!-- Icon becomes the group -->
+          <div
+            class="relative group flex items-center px-6 py-3 rounded-full transition-all duration-300"
+          >
+            <!-- Black background that appears only on hover -->
+            <div
+              class="absolute inset-0 bg-blue-400/60 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            ></div>
+
+            <!-- Icon and Text on top -->
+            <div class="relative flex items-center">
+              <!-- Icon -->
+              <img
+                src="images/icons/playback.png"
+                alt="Play Icon"
+                class="w-12 h-12 sm:w-16 sm:h-16 transition-transform duration-300 group-hover:scale-110"
+              />
+
+              <!-- Hover Text -->
+              <span
+                class="text-white text-lg sm:text-xl font-semibold opacity-0 translate-x-[-10px] transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-0"
+              >
+                Discover how it works
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex-1 h-[2px] bg-blue-200 rounded-full mx-4 mb-20"></div>
+
+    <section id="solutions" class="py-16 px-6 md:px-16 bg-white select-none">
+      <div class="container mx-auto">
+        <!-- Section Title -->
+        <div
+          class="text-4xl md:text-5xl font-bold text-[#0066a6] text-center mb-10"
+        >
+          <h1>Our System Works For Every Business Type</h1>
+        </div>
+
+        <!-- Carousel Wrapper -->
+        <div class="relative group overflow-hidden">
+          <!-- Slides Container -->
+          <div
+            id="business-carousel"
+            class="flex transition-transform duration-700 ease-in-out w-full overflow-x-scroll scroll-smooth cursor-grab no-scrollbar gap-6"
+          >
+            <!-- 10 Cards -->
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/hospital.png"
+                alt="hospital"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Pharmacies /<br />Medical Shops
+              </h3>
+            </div>
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/laptop.png"
+                alt="laptop"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Electronics &<br />Mobile Shops
+              </h3>
+            </div>
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/wrench.png"
+                alt="wrench"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Repair Shops
+              </h3>
+            </div>
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/printer.png"
+                alt="printer"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Photocopy /<br />Printing Shops
+              </h3>
+            </div>
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/furniture.png"
+                alt="furniture"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Furniture<br />Shops
+              </h3>
+            </div>
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/handicraft.png"
+                alt="handicraft"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Local<br />Handicraft<br />Shops
+              </h3>
+            </div>
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/wholesale.png"
+                alt="wholesale"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Any<br />Wholesale<br />Shops
+              </h3>
+            </div>
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/shopping.png"
+                alt="shopping"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Retail/<br />Minimarket/<br />Supermarket
+              </h3>
+            </div>
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/camera.png"
+                alt="camera"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Photo Studio
+              </h3>
+            </div>
+            <div
+              class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-2 text-center w-[200px] flex-shrink-0"
+            >
+              <img
+                src="images/icons/book.png"
+                alt="book"
+                class="w-16 h-16 mb-4 mx-auto"
+              />
+              <h3 class="text-base md:text-lg font-bold text-[#0066a6]">
+                Book Shop
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-6 md:px-16 py-16 bg-blue-100">
+      <div
+        class="container mx-auto flex flex-col-reverse md:flex-row items-center px-6 md:px-12 gap-12 md:mb-10"
+      >
+        <!-- Left Image Section -->
+        <div class="md:w-1/2 flex justify-center md:justify-start relative">
+          <img
+            src="images/whychooseusmockup.png"
+            alt="Hero Image"
+            class="w-[350px] sm:w-[500px] md:w-[650px] lg:w-[750px] drop-shadow-2xl"
+          />
+        </div>
+
+        <!-- Right Text Section -->
+        <div class="md:w-1/2 text-center md:text-left text-[#0066a6] space-y-6">
+          <!-- Heading -->
+          <h1 class="text-3xl md:text-5xl font-bold leading-tight">
+            Why Choose Us?
+          </h1>
+
+          <!-- Points with Check Icons -->
+          <ul class="text-lg md:text-xl opacity-90 space-y-4">
+            <li class="flex items-start justify-start md:justify-start gap-3">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full border-2 border-[#0066a6] flex items-center justify-center mt-1"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3 h-3 text-[#0066a6]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </span>
+              <span>Easy to use, no technical skills required.</span>
+            </li>
+
+            <li class="flex items-start justify-center md:justify-start gap-3">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full border-2 border-[#0066a6] flex items-center justify-center mt-1"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3 h-3 text-[#0066a6]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </span>
+              <span
+                >All-in-one system for orders, stock, accounts, and
+                customers.</span
+              >
+            </li>
+
+            <li class="flex items-start justify-center md:justify-start gap-3">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full border-2 border-[#0066a6] flex items-center justify-center mt-1"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3 h-3 text-[#0066a6]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </span>
+              <span>Saves time and reduces errors with automated tasks.</span>
+            </li>
+
+            <li class="flex items-start justify-center md:justify-start gap-3">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full border-2 border-[#0066a6] flex items-center justify-center mt-1"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3 h-3 text-[#0066a6]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </span>
+              <span>Provides real-time reports and accurate insights.</span>
+            </li>
+
+            <li class="flex items-start justify-center md:justify-start gap-3">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full border-2 border-[#0066a6] flex items-center justify-center mt-1"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3 h-3 text-[#0066a6]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="3"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </span>
+              <span
+                >Trusted by shops, wholesalers, and service businesses in
+                Nepal.</span
+              >
+            </li>
+          </ul>
+
+          <!-- Button -->
+          <a
+            href="#features"
+            class="inline-block bg-[#0066a6] text-white text-lg md:text-xl px-8 md:px-10 py-3 md:py-4 font-bold hover:bg-[#005091] transition mt-6 rounded-lg"
+          >
+            Try for free
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Section down -->
+    <section class="relative bg-white py-4 md:py-16 overflow-hidden mb-10">
+      <div class="container mx-auto relative p-4 md:p-16">
+        <!-- DESKTOP LAYOUT  -->
+        <div
+          class="hidden md:block relative overflow-visible w-full md:max-w-screen-xl lg:max-w-screen-2xl mx-auto md:ml-24"
+        >
+          <div
+            class="bg-[url('images/groupdownone.png')] bg-contain bg-center bg-no-repeat w-full rounded-xl aspect-[4/3] sm:aspect-[3/2] md:aspect-[5/2] md:scale-[1.4] transform origin-bottom md:origin-center"
+          ></div>
+
+          <!-- Content Overlay for Desktop -->
+          <div
+            class="absolute inset-0 flex flex-col md:flex-row items-center justify-between p-4 md:p-8"
+          >
+            <!-- Left Content for Desktop -->
+            <div
+              class="relative z-10 text-white w-full md:w-1/2 flex flex-col justify-center mt-4 md:mt-28 text-center md:text-left px-2 md:px-0"
+            >
+              <h1
+                class="text-xl sm:text-2xl md:text-5xl font-bold mb-3 md:mb-6 leading-tight md:leading-tight"
+              >
+                Ready to Simplify<br />
+                Your Business?
+              </h1>
+              <p
+                class="text-xs sm:text-sm md:text-xl mb-4 md:mb-8 max-w-xs sm:max-w-md mx-auto md:mx-0"
+              >
+                We're here to help you streamline operations,<br />manage
+                orders, and handle accounting with<br />
+                ease. Share your details, and let's make<br />running your
+                business smoother than ever!
+              </p>
+              <a
+                href="#features"
+                class="relative flex items-center justify-center bg-[#78C503] text-white text-sm sm:text-base md:text-2xl px-4 md:px-6 py-2 md:py-4 rounded-lg font-bold overflow-hidden transition-all duration-300 w-full sm:w-auto md:max-w-xs mx-auto md:mx-0"
+              >
+                <span class="relative z-10">Request a Demo</span>
+                <span
+                  class="absolute inset-0 bg-white opacity-0 hover:opacity-30 transition-opacity duration-300 rounded-lg"
+                ></span>
+              </a>
+            </div>
+            <!-- Right Empty Space for Desktop -->
+            <div class="hidden md:block w-1/2"></div>
+          </div>
+        </div>
+
+        <!-- MOBILE LAYOUT -->
+        <div
+          class="block md:hidden relative pt-20 pb-28 rounded-xl overflow-hidden shadow-lg"
+        >
+          <!-- Mobile Background Image Container -->
+          <div
+            class="absolute inset-0 bg-[url('images/Groupdown.png')] bg-cover bg-center bg-no-repeat rounded-xl"
+            style="min-height: 500px"
+          ></div>
+
+          <!-- Content Overlay for Mobile  -->
+          <div
+            class="relative text-white p-6 z-20 mx-auto max-w-md mt-8 sm:mt-20 mb-16 sm:mb-20 -translate-y-8 sm:translate-y-0"
+          >
+            <div class="-mt-12">
+              <h1 class="text-2xl font-bold mb-4 leading-tight text-center">
+                Ready to Simplify Your Business?
+              </h1>
+              <p class="text-sm mb-4 max-w-sm mx-auto text-center">
+                We're here to help you streamline operations,<br />manage
+                orders, and handle accounting with<br />
+                ease. Share your details, and let's make<br />running your
+                business smoother than ever!
+              </p>
+              <div class="flex justify-center">
+                <a
+                  href="#features"
+                  class="inline-flex items-center justify-center bg-[#78C503] text-white text-base px-6 py-3 rounded-lg font-bold overflow-hidden transition-all duration-300"
+                >
+                  <span class="relative z-10">Request a Demo</span>
+                  <span
+                    class="absolute inset-0 bg-white opacity-0 hover:opacity-30 transition-opacity duration-300 rounded-lg"
+                  ></span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Image: Meeting Guys (overlays mobile-background.png) -->
+          <div
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 w-full max-w-sm h-auto translate-y-6 scale-75"
+          >
+            <img
+              src="images/meeting.png"
+              alt="Meeting with colleagues"
+              class="w-full h-auto object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="relative footer-section-bg py-4 md:py-16 overflow-hidden">
+      <!-- Content -->
+      <div class="relative z-10">
+        <div class="relative pt-6 xl:pt-22 lg:pb-8 max-w-7xl mx-auto px-6">
+          <!-- Footer Man Image -->
+          <img
+            src="images/scrolltopman.png"
+            alt="Footer Man"
+            class="hidden xl:block absolute -top-16 right-0 w-[300px] h-auto object-contain cursor-pointer"
+            onclick="window.scrollTo({ top: 0, behavior: 'smooth' });"
+          />
+
+          <!-- Header -->
+          <div class="xl:pt-8 flex items-center gap-2 lg:gap-0 lg:items-end">
+            <a href="#home">
+              <img
+                src="images/logobottom.png"
+                alt="logo bottom"
+                class="object-contain lg:w-[260px] lg:h-[200px]"
+              />
+            </a>
+
+            <div class="space-y-2">
+              <h1
+                class="lg:max-w-96 font-semibold lg:leading-[3.5rem] text-2xl md:text-5xl text-[#78C503]"
+              >
+                Welcome to<br />Hisaba Kitab
+              </h1>
+              <p class="text-lg md:text-2xl text-white">
+                Where business meets simplicity!
+              </p>
+            </div>
+          </div>
+
+          <p class="text-gray-300 mt-5 md:text-lg">
+            We’re proud to empower local businesses with smart, reliable, and
+            efficient order and accounting solutions designed to simplify
+            management and drive growth.
+          </p>
+
+          <div class="my-8 h-0.5 bg-white/60"></div>
+
+          <!-- Links Section -->
+          <div class="flex justify-between flex-wrap gap-6 lg:gap-4">
+            <!-- About -->
+            <div class="col-span-3 space-y-3">
+              <h1 class="text-xl text-white font-semibold">About</h1>
+              <div class="flex flex-col gap-1.5">
+                <p class="text-gray-300 md:text-md">
+                  Hisaba Kitab is a smart,<br />reliable order and billing<br />management
+                  software built<br />to simplify operations, track<br />performance,
+                  and help local<br />businesses grow all from<br />one
+                  easy-to-use platform.
+                </p>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="space-y-3">
+              <h1 class="text-xl text-white font-semibold">Features</h1>
+              <div
+                class="grid grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-2 text-gray-300"
+              >
+                <a href="#" class="hover:text-[#78C503]"
+                  >Multi Level Access & Roles</a
+                >
+                <a href="#" class="hover:text-[#78C503]">Smart Dashboards</a>
+                <a href="#" class="hover:text-[#78C503]">Order Management</a>
+                <a href="#" class="hover:text-[#78C503]">Billing & Invoicing</a>
+                <a href="#" class="hover:text-[#78C503]"
+                  >Advanced Search & Filters</a
+                >
+                <a href="#" class="hover:text-[#78C503]">Documents & Files</a>
+                <a href="#" class="hover:text-[#78C503]"
+                  >Comprenhensive Dashboard</a
+                >
+                <a href="#" class="hover:text-[#78C503]"
+                  >Smart Orders & Inventory</a
+                >
+                <a href="#" class="hover:text-[#78C503]">Billing Made Easy</a>
+                <a href="#" class="hover:text-[#78C503]">Secure Settings</a>
+                <a href="#" class="hover:text-[#78C503]">User Roles & Access</a>
+                <a href="#" class="hover:text-[#78C503]">Reports & Insights</a>
+              </div>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="col-span-3 space-y-3">
+              <h1 class="text-xl text-white font-semibold">Contact Us</h1>
+              <div class="flex flex-col gap-5">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-location-dot text-white w-4 h-4"></i>
+                  <a
+                    href="footer location"
+                    class="text-gray-300 hover:text-[#78C503]"
+                    >Bagbazar-28,<br />
+                    Kathmandu</a
+                  >
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-phone text-white w-4 h-4"></i>
+                  <a
+                    href="tel:+9779800000000"
+                    class="text-gray-300 hover:text-[#78C503]"
+                    >+977-9768755434</a
+                  >
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-envelope text-white w-4 h-4"></i>
+                  <a
+                    href="mailto:info@softix.info"
+                    class="text-gray-300 hover:text-[#78C503]"
+                    >info@softix.info</a
+                  >
+                </div>
+                <div class="flex items-center gap-6">
+                  <a
+                    href="#"
+                    target="_blank"
+                    class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full text-white text-2xl hover:text-[#78C503] hover:border-[#78C503] transition"
+                  >
+                    <i class="fa-brands fa-facebook-messenger text-2xl"></i>
+                  </a>
+                  <a
+                    href="#"
+                    target="_blank"
+                    class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full text-white text-2xl hover:text-[#78C503] hover:border-[#78C503] transition"
+                  >
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                  </a>
+                  <a
+                    href="#"
+                    target="_blank"
+                    class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full text-white text-2xl hover:text-[#78C503] hover:border-[#78C503] transition"
+                  >
+                    <i class="fa-brands fa-viber text-2xl"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="my-8 h-0.5 bg-white/60"></div>
+
+          <!-- Copyright -->
+          <div class="flex justify-between items-center flex-wrap gap-4">
+            <p class="text-gray-300 text-lg font-medium">
+              © 2025 Hisaba Kitab. All rights reserved.
+            </p>
+
+            <div class="flex items-center gap-8">
+              <a
+                href="privacy-policy"
+                class="hover:text-[#78C503] text-gray-300"
+                >Privacy Policy</a
+              >
+              <a
+                href="terms-condition"
+                class="hover:text-[#78C503] text-gray-300"
+                >Terms & Condition</a
+              >
+            </div>
+          </div>
+
+          <div class="my-8 h-0.5 bg-white/60"></div>
+
+          <!-- Social Section -->
+          <div
+            class="flex flex-wrap gap-6 items-center justify-between text-gray-300"
+          >
+            <p class="text-lg">Follow us on Social Media</p>
+
+            <div class="flex items-center gap-4">
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full text-white text-2xl hover:text-[#78C503] hover:border-[#78C503] transition"
+              >
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full text-white text-2xl hover:text-[#78C503] hover:border-[#78C503] transition"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full text-white text-2xl hover:text-[#78C503] hover:border-[#78C503] transition"
+              >
+                <i class="fa-brands fa-linkedin"></i>
+              </a>
+
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full text-white text-2xl hover:text-[#78C503] hover:border-[#78C503] transition"
+              >
+                <i class="fa-brands fa-tiktok"></i>
+              </a>
+
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full text-white text-2xl hover:text-[#78C503] hover:border-[#78C503] transition"
+              >
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full text-white text-2xl hover:text-[#78C503] hover:border-[#78C503] transition"
+              >
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll to Top Button -->
+    <button
+      id="scrollTopBtn"
+      class="hidden fixed bottom-6 right-6 bg-[#0D6EFD] text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300"
+      aria-label="Scroll to top"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 10l7-7m0 0l7 7m-7-7v18"
+        />
+      </svg>
+    </button>
+
+    <script>
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+      // Show button when user scrolls down 200px
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 200) {
+          scrollTopBtn.classList.remove("hidden");
+        } else {
+          scrollTopBtn.classList.add("hidden");
+        }
+      });
+
+      // Smooth scroll to top on click
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    </script>
+
+    <!-- hero slider -->
+    <script>
+      const slides = document.getElementById("carousel-slides");
+      const totalSlides = slides.children.length;
+      const dots = document.querySelectorAll("#carousel-dots button");
+      let currentIndex = 0;
+
+      function updateSlide() {
+        slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("opacity-100", i === currentIndex);
+          dot.classList.toggle("opacity-50", i !== currentIndex);
+        });
+      }
+
+      document.getElementById("next-slide").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateSlide();
+      });
+
+      document.getElementById("prev-slide").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateSlide();
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          currentIndex = parseInt(dot.getAttribute("data-index"));
+          updateSlide();
+        });
+      });
+
+      // Initialize first dot as active
+      updateSlide();
+    </script>
+
+    <!-- business slider -->
+    <script>
+      const businessSlides = document.getElementById("business-carousel");
+      const businessDots = document.querySelectorAll("#business-dots button");
+      const totalBusinessSlides = businessSlides.children.length;
+      let businessIndex = 0;
+
+      function updateBusinessSlide() {
+        businessSlides.style.transform = `translateX(-${businessIndex * 100}%)`;
+        businessDots.forEach((dot, i) => {
+          dot.classList.toggle("opacity-100", i === businessIndex);
+          dot.classList.toggle("opacity-50", i !== businessIndex);
+        });
+      }
+
+      document.getElementById("next-business").addEventListener("click", () => {
+        businessIndex = (businessIndex + 1) % totalBusinessSlides;
+        updateBusinessSlide();
+      });
+
+      document.getElementById("prev-business").addEventListener("click", () => {
+        businessIndex =
+          (businessIndex - 1 + totalBusinessSlides) % totalBusinessSlides;
+        updateBusinessSlide();
+      });
+
+      businessDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          businessIndex = parseInt(dot.getAttribute("data-index"));
+          updateBusinessSlide();
+        });
+      });
+
+      updateBusinessSlide();
+    </script>
+
+    <!-- drag to slide script -->
+    <script>
+      const carousel = document.getElementById("business-carousel");
+
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      carousel.addEventListener("mousedown", (e) => {
+        isDown = true;
+        carousel.classList.add("grabbing");
+        startX = e.pageX - carousel.offsetLeft;
+        scrollLeft = carousel.scrollLeft;
+      });
+
+      carousel.addEventListener("mouseleave", () => {
+        isDown = false;
+        carousel.classList.remove("grabbing");
+      });
+
+      carousel.addEventListener("mouseup", () => {
+        isDown = false;
+        carousel.classList.remove("grabbing");
+      });
+
+      carousel.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - carousel.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        carousel.scrollLeft = scrollLeft - walk;
+      });
+
+      // Touch support for mobile
+      carousel.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].pageX - carousel.offsetLeft;
+        scrollLeft = carousel.scrollLeft;
+      });
+
+      carousel.addEventListener("touchmove", (e) => {
+        const x = e.touches[0].pageX - carousel.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        carousel.scrollLeft = scrollLeft - walk;
+      });
+
+      window.addEventListener("mouseup", () => {
+        isDown = false;
+        carousel.classList.remove("grabbing");
+      });
+    </script>
+  </body>
+</html>
